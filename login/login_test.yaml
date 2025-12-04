@@ -1,0 +1,29 @@
+# Bagian ini mendefinisikan aplikasi yang akan diuji.
+appId: com.swaglabsmobileapp # Ganti jika Package ID berbeda
+---
+# Bagian ini adalah urutan perintah (Flow)
+
+# 1. Luncurkan Aplikasi
+- launchApp:
+    clearState: true # Hapus data aplikasi sebelum memulai
+
+# 2. Input Username (asumsi testID/text label adalah "Username")
+- tapOn: "Username"
+- inputText: "standard_user"
+
+# 3. Input Password (asumsi testID/text label adalah "Password")
+- tapOn: "Password"
+- inputText: "secret_sauce"
+
+# 4. Klik Tombol Login (asumsi text label adalah "Login")
+- tapOn: "Login"
+
+# 5. Assertion (Verifikasi bahwa login berhasil)
+# Setelah login, aplikasi harus menampilkan halaman produk (asumsi text "Products" terlihat)
+- assertVisible: "Products" 
+
+# 6. Ambil Screenshot (Opsional)
+- takeScreenshot: "Success_Login"
+
+# 7. CLEANUP: Tutup Aplikasi (Perintah Tambahan)
+- stopApp: com.swaglabsmobileapp # Atau bisa hanya - stopApp:

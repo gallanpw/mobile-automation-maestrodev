@@ -1,0 +1,28 @@
+# Bagian ini mendefinisikan aplikasi yang akan diuji.
+appId: com.swaglabsmobileapp # Ganti jika Package ID berbeda
+---
+# 1. Luncurkan Aplikasi
+- launchApp:
+    clearState: true
+
+# 2. Input Username SALAH
+- tapOn: "Username"
+- inputText: "wrong_user"
+
+# 3. Input Password BENAR
+- tapOn: "Password"
+- inputText: "secret_sauce"
+
+# 4. Klik Tombol Login
+- tapOn: "Login"
+
+# 5. Assertion (Verifikasi Kegagalan)
+# Pastikan pesan error yang muncul terlihat.
+# Asumsi: Pesan error adalah "Epic sadface: Username and password do not match any user in this service"
+- assertVisible: "Username and password do not match any user in this service"
+
+# 6. Assertion (Verifikasi bahwa halaman sukses TIDAK terlihat)
+- assertNotVisible: "Products"
+
+# 7. Cleanup
+- stopApp: com.swaglabsmobileapp
